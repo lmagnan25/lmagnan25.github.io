@@ -56,7 +56,8 @@
         animations = [];
         // Closing never automatically scrolls the reader back up the section.
         if (expanded && currentInteraction === interaction) {
-          const heading = bubble.querySelector('.bubble-title').getBoundingClientRect();
+          const anchor = bubble.querySelector('.bubble-title') || bubble.querySelector('summary');
+          const heading = anchor.getBoundingClientRect();
           if (heading.top < 24 || heading.bottom > innerHeight - 24) {
             bubble.scrollIntoView({ block:'start', behavior:reduced.matches ? 'instant' : 'smooth' });
           }

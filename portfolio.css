@@ -8,29 +8,59 @@ html { background:var(--paper); }
 .film-header { display:flex; align-items:baseline; justify-content:space-between; gap:28px; min-height:82px; }
 .film-header h1 { font-size:clamp(24px,2.5vw,34px); font-weight:400; line-height:1.3; letter-spacing:-.045em; }
 .film-header h1 span { color:#929a98; white-space:nowrap; font-size:.7em; letter-spacing:-.025em; }
-.film-header nav { display:flex; gap:28px; }
+.film-header nav { display:flex; gap:26px; flex-wrap:wrap; }
 .film-header nav a { display:inline-flex; align-items:center; min-height:44px; padding-block:12px; text-decoration:none; font-size:13px; color:var(--muted); }
 .film-header nav a:hover { color:var(--ink); }
-.film-frame { height:clamp(320px,59svh,700px); background:#000; overflow:hidden; border-radius:18px; }
-.film-frame video { width:100%; height:100%; display:block; object-fit:contain; }
-.intro-line { max-width:700px; padding-block:36px 72px; font-size:clamp(23px,2.8vw,37px); line-height:1.35; letter-spacing:-.045em; text-wrap:balance; }
 
-/* Each object grows into its own reading space, in the flow of the page. */
+/* Personal opening research statement */
+.intro-block { max-width:780px; padding-block:34px 56px; }
+.intro-bio { margin-top:0; max-width:740px; font-size:clamp(18px,1.55vw,21px); line-height:1.65; color:#cdd3d0; }
+
+/* Current work editorial showcase */
+.current-work-section { max-width:var(--page-width); margin:0 auto 88px; padding:0 var(--gutter); scroll-margin-top:40px; }
+.section-label { font-size:22px; font-weight:400; letter-spacing:-.035em; line-height:1.3; margin-bottom:28px; color:var(--ink); }
+.current-card { padding:34px 0 46px; border-top:1px solid var(--line); }
+.current-card h3 { font-size:clamp(20px,2.1vw,27px); font-weight:400; line-height:1.28; letter-spacing:-.03em; max-width:860px; }
+.current-card-meta { font-size:13.5px; color:var(--muted); margin-top:8px; }
+.current-card-summary { margin-top:16px; max-width:740px; font-size:15.5px; line-height:1.72; color:#adb5b2; }
+.current-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 20px; margin-top:28px; }
+.current-gallery .project-screen a { background:#fff; padding:8px; border-color:#b9d6ec24; }
+.current-gallery .project-screen a:hover { border-color:#b9d6ec66; }
+
+/* Embedded paper PDF with simple download button beside it */
+.paper-embed-row { display:flex; align-items:flex-start; gap:28px; margin-top:34px; }
+.paper-embed-frame { flex:1 1 auto; min-width:0; border:1px solid #232a2e; border-radius:12px; overflow:hidden; background:#14181a; }
+.paper-pdf-embed { display:block; width:100%; height:clamp(560px,76svh,880px); border:0; background:#14181a; }
+.paper-pdf-fallback { padding:32px 24px; font-size:14px; color:var(--muted); line-height:1.7; }
+.paper-pdf-fallback a { color:var(--ink); }
+.paper-embed-side { flex:0 0 auto; display:flex; flex-direction:column; align-items:flex-start; gap:12px; padding-top:2px; }
+.paper-embed-side .download-link { margin:0; }
+
+/* Physics simulation video card inside Current Work */
+.film-card { padding-bottom:12px; }
+.film-card .film-title { font-size:clamp(19px,1.9vw,24px); font-weight:400; line-height:1.32; letter-spacing:-.03em; max-width:920px; margin-bottom:0; color:var(--ink); }
+.film-card .film-summary { margin-top:14px; margin-bottom:24px; }
+.film-frame { height:clamp(320px,56svh,640px); background:#080a0b; overflow:hidden; border-radius:18px; border:1px solid #191f22; }
+.film-frame video { width:100%; height:100%; display:block; object-fit:contain; }
+
+/* Past work — floating soap-film membrane field */
 .work-row { display:grid; grid-template-columns:160px minmax(0,1fr); align-items:start; column-gap:44px; max-width:var(--page-width); padding:0 var(--gutter); margin:0 auto 76px; scroll-margin-top:40px; }
 .work-row > h2, .work-heading h2, .photography-section > h2 { font-size:22px; font-weight:400; letter-spacing:-.035em; line-height:1.3; }
 .work-row > h2, .work-heading { padding-top:91px; }
+.floating-work { grid-template-columns:minmax(0,1fr); row-gap:16px; }
+.floating-work > h2 { padding-top:0; margin-bottom:4px; }
 .bubble-list.is-floating { position:relative; display:block; }
 .bubble-list.is-floating .work-bubble:not([open]) { position:absolute; left:0; top:0; width:var(--floating-size); max-width:none; will-change:transform; }
 .bubble-list.is-floating .work-bubble:not([open]) summary { height:var(--floating-size); aspect-ratio:auto; padding:12px 10px; gap:10px; }
 .bubble-list.is-floating .work-bubble:not([open]) .bubble-title { font-size:clamp(16px,calc(var(--floating-size) / 8),27px); }
 .bubble-list.is-floating .work-bubble[open] { position:relative; }
 .bubble-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; align-content:start; align-items:start; min-width:0; }
-.floating-work { grid-template-columns:minmax(0,1fr); row-gap:16px; }
 .work-bubble { --bubble-size:220px; --bubble-scale:1; --bubble-shape:50%; position:relative; min-width:0; width:100%; max-width:calc(var(--bubble-size) * var(--bubble-scale)); justify-self:center; isolation:isolate; }
 #atlas { --bubble-scale:.91; }
 #ntp { --bubble-scale:.95; }
 #ads { --bubble-scale:1.03; }
-#agentic-systems { --bubble-scale:.97; }
+#bwr-film { --bubble-scale:1.04; }
+
 /* A quiet static fallback; the engine draws the optical rim in pixel space. */
 .bubble-surface {
   position:absolute; inset:0; z-index:-1; display:block; border-radius:50%;
@@ -63,8 +93,19 @@ html { background:var(--paper); }
 .bubble-images img { display:block; width:100%; height:auto; object-fit:cover; border-radius:12px; }
 .image-placeholder span { color:#9da8b2; font-size:12px; }
 
+/* Title-free live BWR video bubble */
+#bwr-film:not([open]) summary { padding:0; }
+#bwr-film:not([open]) .bubble-action { display:none; }
+.bubble-video-preview { position:absolute; inset:7px; z-index:-2; width:calc(100% - 14px); height:calc(100% - 14px); object-fit:cover; border-radius:50%; pointer-events:none; display:block; opacity:.92; }
+#bwr-film[open] .bubble-video-preview { display:none; }
+#bwr-film[open] summary { justify-content:flex-end; padding:108px 14% 18px; }
+.bwr-stage { width:100%; background:#000; border-radius:14px; overflow:hidden; border:1px solid #b9d6ec20; aspect-ratio:16 / 9; }
+.bwr-stage video { width:100%; height:100%; display:block; object-fit:contain; }
+.bwr-content { padding:0 14% 112px; }
+.bwr-note { margin-top:16px; color:var(--muted); font-size:13px; line-height:1.6; max-width:640px; }
+
 /* Populated projects and research need breathing room inside the longer membrane. */
-#taurus[open] summary, #atlas[open] summary, #ntp[open] summary, #ads[open] summary, #agentic-systems[open] summary { padding:132px 14% 16px; }
+#taurus[open] summary, #atlas[open] summary, #ntp[open] summary, #ads[open] summary { padding:132px 14% 16px; }
 .project-content { padding:0 14% 112px; }
 #atlas[open] summary { padding-top:132px; }
 .atlas-content { padding-bottom:148px; }
@@ -85,16 +126,6 @@ html { background:var(--paper); }
 .project-screen figcaption span { color:#a7b5c0; }
 .atlas-gallery { grid-template-columns:1fr; }
 .figure-on-white { background:#fff; }
-.model-preview { margin-top:44px; }
-.model-preview h3 { margin-bottom:22px; font-size:18px; font-weight:400; letter-spacing:-.02em; }
-.model-states, .model-rates { color:#b1b9b5; font-size:14px; line-height:1.7; }
-.model-states p + p { margin-top:8px; }
-.model-preview var { font-family:math; font-size:19px; font-style:italic; color:var(--ink); }
-.model-equations { display:flex; flex-direction:column; align-items:flex-start; gap:26px; margin:26px 0; padding:28px 0; border-block:1px solid #b9d6ec20; }
-.model-equations math { font-size:24px; color:#e2e9ee; }
-.model-rates { display:grid; grid-template-columns:22px minmax(0,1fr); gap:13px 12px; }
-.model-rates dd { margin:0; }
-.agentic-content { padding-bottom:144px; }
 
 .photography-section { max-width:var(--page-width); padding:20px var(--gutter) 0; margin-inline:auto; scroll-margin-top:40px; }
 .photography-section > h2 { margin-bottom:36px; }
@@ -112,27 +143,33 @@ html { background:var(--paper); }
   .work-row > h2, .work-heading { padding-top:76px; }
   .film-header nav { gap:20px; }
 }
+@media(max-width:860px) {
+  .paper-embed-row { flex-direction:column-reverse; gap:18px; }
+  .paper-embed-side { flex-direction:row; align-items:center; gap:20px; padding-top:0; }
+  .paper-embed-frame { width:100%; }
+}
 @media(max-width:800px) {
-  .film-header { flex-direction:column; gap:10px; padding-bottom:24px; }
+  .film-header { flex-direction:column; gap:10px; padding-bottom:20px; }
   .film-section { padding-top:26px; }
-  .work-row { grid-template-columns:minmax(0,1fr); row-gap:28px; margin-bottom:56px; }
+  .work-row { grid-template-columns:minmax(0,1fr); row-gap:24px; margin-bottom:56px; }
   .work-row > h2, .work-heading { padding-top:0; }
-  .intro-line { padding-block:28px 54px; }
+  .intro-block { padding-block:24px 48px; }
+  .current-gallery { grid-template-columns:1fr; }
 }
 @media(max-width:620px) {
   .film-section { padding-top:24px; }
   .film-header h1 { font-size:27px; }
-  .film-header nav { gap:24px; flex-wrap:wrap; }
+  .film-header nav { gap:18px; flex-wrap:wrap; }
   .film-header nav a { font-size:12px; }
-  .film-frame { height:56svh; min-height:300px; border-radius:14px; }
-  .film-frame video { object-fit:cover; }
-  .intro-line { max-width:350px; padding-bottom:46px; }
+  .film-frame { height:50svh; min-height:260px; border-radius:14px; }
+  .paper-pdf-embed { height:64svh; min-height:420px; }
+  .intro-block { padding-block:20px 36px; }
+  .intro-bio { font-size:16.5px; }
+  .current-work-section { margin-bottom:64px; }
   .bubble-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 18px; }
   .work-bubble { --bubble-size:172px; }
   .work-bubble summary { min-height:0; gap:14px; padding:26px 16px; }
   .bubble-title { font-size:21px; }
-  .bubble-list #agentic-systems:not([open]) summary { gap:6px; padding:12px 10px; }
-  .bubble-list #agentic-systems:not([open]) .bubble-title { font-size:clamp(13px,calc(var(--floating-size,145px) / 9.5),18px); line-height:1.2; }
   .work-bubble:nth-child(3):not([open]) { grid-column:1 / -1; width:calc((100% - 18px) / 2); justify-self:center; }
   .bubble-list:not(.is-floating):has([open]) .work-bubble:not([open]) { grid-column:auto; width:auto; justify-self:stretch; }
   .work-bubble[open] summary { padding:65px 13% 12px; gap:14px; min-height:0; }
@@ -141,14 +178,12 @@ html { background:var(--paper); }
   .bubble-description { font-size:14px; margin-bottom:22px; }
   .bubble-images { grid-template-columns:1fr; gap:14px; }
   .image-placeholder { aspect-ratio:1.55; border-radius:14px; }
-  #taurus[open] summary, #atlas[open] summary, #ntp[open] summary, #ads[open] summary, #agentic-systems[open] summary { padding:96px 13% 12px; }
-  .project-content { padding:0 13% 100px; }
+  #taurus[open] summary, #atlas[open] summary, #ntp[open] summary, #ads[open] summary { padding:96px 13% 12px; }
+  #bwr-film[open] summary { padding:84px 13% 14px; }
+  .project-content, .bwr-content { padding:0 13% 96px; }
   .project-role { margin-bottom:20px; }
   .project-description { font-size:14px; margin-bottom:28px; }
   .project-gallery { grid-template-columns:1fr; gap:22px; }
-  .model-preview { margin-top:32px; }
-  .model-equations math { font-size:clamp(14px,4.4vw,24px); }
-  .model-states, .model-rates { font-size:13px; }
   .photography-section { padding-top:12px; }
   .photography-section > h2 { margin-bottom:28px; }
   .portfolio-page .photo-grid { gap:16px; }
@@ -156,12 +191,12 @@ html { background:var(--paper); }
 }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .bubble-symbol { transition:none; } }
 
-/* Soap-film test: larger membranes, with a separate, steady reading surface. */
+/* Soap-film membranes with steady reading surface */
 .bubble-list.is-floating .work-bubble:not([open]) summary { cursor:grab; touch-action:none; user-select:none; }
 .bubble-list.is-floating .work-bubble.is-dragging summary { cursor:grabbing; }
 .atlas-brand { margin:12px auto 0; max-width:600px; }
 .atlas-brand img { display:block; width:100%; height:auto; border-radius:8px; }
-/* The existing CV layout now sits between the membrane field and photographs. */
+/* The existing CV layout sits between the past work field and photographs. */
 .resume-section { max-width:var(--page-width); margin:0 auto; padding:0 var(--gutter) 56px; scroll-margin-top:40px; }
 .resume-heading { display:flex; justify-content:space-between; align-items:baseline; gap:24px; margin-bottom:30px; }
 .resume-actions { display:flex; align-items:center; gap:24px; flex-wrap:wrap; }

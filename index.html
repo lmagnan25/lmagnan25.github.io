@@ -15,36 +15,81 @@
     document.addEventListener('DOMContentLoaded', startAtIntro, { once:true });
     addEventListener('pageshow', startAtIntro);
   </script>
-  <meta name="description" content="Solving hard problems with AI. Engineering projects, research, and photography by Loïc Magnan.">
+  <meta name="description" content="Loïc Magnan — Researching geometric and physical streams inside large language models. UIUC Nuclear Engineering.">
   <meta name="theme-color" content="#080a0b">
-  <meta property="og:title" content="Loïc Magnan - AI &amp; Nuclear Engineer">
-  <meta property="og:description" content="Solving hard problems with AI. Engineering projects, research, and photography by Loïc Magnan.">
+  <meta property="og:title" content="Loïc Magnan">
+  <meta property="og:description" content="Researching geometric and physical streams inside large language models.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://loicmagnan.com/">
-  <meta property="og:image" content="https://loicmagnan.com/assets/photos/IMG_3176-960.webp">
-  <title>Loïc Magnan - AI &amp; Nuclear Engineer</title>
+  <meta property="og:image" content="https://loicmagnan.com/assets/film/physics-hero-poster.jpg">
+  <title>Loïc Magnan - Researching Spatial Intelligence in LLMs</title>
   <link rel="canonical" href="https://loicmagnan.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=3.1">
-  <link rel="stylesheet" href="portfolio.css?v=3.2.3">
+  <link rel="stylesheet" href="styles.css?v=4.2">
+  <link rel="stylesheet" href="portfolio.css?v=4.4">
 </head>
 <body class="portfolio-page">
-  <a class="skip-link" href="#work">Skip to work</a>
+  <a class="skip-link" href="#current-work">Skip to current work</a>
   <main id="main">
     <section class="film-section" aria-labelledby="name">
       <header class="film-header">
-        <h1 id="name">Loïc Magnan <span>- AI &amp; Nuclear Engineer</span></h1>
+        <h1 id="name">Loïc Magnan <span>- Researching Spatial Intelligence in LLMs</span></h1>
+        <nav aria-label="Main navigation">
+          <a href="#current-work">Current Work</a>
+          <a href="#past-work">Past Work</a>
+          <a href="#cv">CV</a>
+          <a href="#photography">Photography</a>
+          <a href="https://www.linkedin.com/in/loic-magnan" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:lmagnan2@illinois.edu">Email</a>
+        </nav>
       </header>
-      <div class="film-frame">
-        <video id="reactor-film" muted loop playsinline preload="metadata" poster="assets/film/poster.jpg?v=2.3" aria-label="Film of fuel pellets assembling into a boiling water reactor, followed by recorded neutron paths" aria-describedby="film-description">
-          <source data-src="assets/film/reactor-mobile.mp4?v=2.3" media="(max-width: 620px)" type="video/mp4">
-          <source data-src="assets/film/reactor.mp4?v=2.3" type="video/mp4">
-        </video>
-        <p id="film-description" class="sr-only">A silent film made from the reactor visualization. Neutron paths use recorded OpenMC positions at the model's original scale; particle size and time are adjusted for visibility.</p>
+
+      <div class="intro-block">
+        <p class="intro-bio">I am a senior in Nuclear Engineering at the University of Illinois Urbana-Champaign. Rather than grounding spatial reasoning in camera pixels or external geometry engines, my research gives transformers continuous object tokens and persistent physical state alongside words. The models I have built can create, simulate, and understand objects and physical scenes in one inference.</p>
       </div>
-      <p class="intro-line">Solving hard problems with AI.</p>
     </section>
-    <section class="work-row floating-work" id="work" aria-label="Projects and research">
+
+    <section class="current-work-section" id="current-work" aria-labelledby="current-work-title">
+      <h2 class="section-label" id="current-work-title">Current Work</h2>
+
+      <article class="current-card">
+        <h3>The Missing Root: Geometric Imagination Without Images in Large Language Models</h3>
+        <p class="current-card-meta">Loïc Magnan, Tomasz Kozlowski</p>
+        <p class="current-card-summary">
+          In this paper, I couple a parallel spatial stream inside a transformer to allow a language model to create, manipulate, and reason over continuous objects alongside words.
+        </p>
+
+        <div class="paper-embed-row">
+          <div class="paper-embed-frame">
+            <object class="paper-pdf-embed" data="assets/papers/The_Missing_Root_2026.pdf#view=FitH&amp;navpanes=0" type="application/pdf" aria-label="The Missing Root paper PDF">
+              <p class="paper-pdf-fallback">
+                Your browser does not display embedded PDFs inline.
+                <a href="assets/papers/The_Missing_Root_2026.pdf" target="_blank" rel="noopener noreferrer">Open the paper PDF in a new tab <span aria-hidden="true">↗</span></a>
+              </p>
+            </object>
+          </div>
+          <div class="paper-embed-side">
+            <a class="download-link" href="assets/papers/The_Missing_Root_2026.pdf" target="_blank" rel="noopener noreferrer">View PDF <span aria-hidden="true">↗</span></a>
+            <a class="download-link" href="assets/papers/The_Missing_Root_2026.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+      </article>
+
+      <article class="current-card film-card">
+        <h3 class="film-title">Simulating physics inside LLM (modified Qwen3-1.7B) sequences without any physics engines or external tooling</h3>
+        <p class="current-card-summary film-summary">
+          Since the spatial concepts were proven on a simple 2D model, I am now working on simulating 2D Newtonian physics over time within Qwen3-1.7B inferences. Each object is given learned continuous parameters for velocity, density, and other physical properties so the model can evolve physical dynamics directly inside its own weights.
+        </p>
+        <div class="film-frame">
+          <video id="physics-hero-film" class="auto-film" muted loop playsinline preload="metadata" poster="assets/film/physics-hero-poster.jpg?v=4.2" aria-label="Loop of five autoregressive 2D physics rollouts simulated within one modified Qwen3-1.7B sequence without any physics engines or external tooling">
+            <source data-src="assets/film/physics-hero.mp4?v=4.2" type="video/mp4">
+          </video>
+        </div>
+      </article>
+    </section>
+
+    <section class="work-row floating-work" id="past-work" aria-labelledby="past-work-title">
+      <h2 id="past-work-title">Past Work</h2>
       <div class="bubble-list">
           <details class="work-bubble" name="work" id="atlas">
             <summary>
@@ -171,57 +216,27 @@
               </div>
             </div>
           </details>
-          <details class="work-bubble" name="work" id="agentic-systems">
-            <summary>
+          <details class="work-bubble" name="work" id="bwr-film">
+            <summary aria-label="Open boiling water reactor film">
               <span class="bubble-surface" aria-hidden="true"></span>
-              <span class="bubble-title">Agentic System Research</span>
+              <video class="auto-film bubble-video-preview" muted loop playsinline preload="metadata" poster="assets/film/poster.jpg?v=2.3" aria-hidden="true">
+                <source data-src="assets/film/reactor-mobile.mp4?v=2.3" type="video/mp4">
+              </video>
               <span class="bubble-action" aria-hidden="true"><span class="bubble-close-label">Close</span><span class="bubble-symbol">+</span></span>
             </summary>
-            <div class="bubble-content project-content agentic-content">
-              <p class="project-role">Research in Progress</p>
-              <ul class="project-description">
-                <li>I am currently working with Dr. Ian Burgess at Ascendance Foundry and Prof. Matt Burgess at the University of Wyoming on research into multi-agent systems.</li>
-                <li>The goal of the study is to quantify entropy in multi-agent systems in order to develop a playbook for minimizing error.</li>
-              </ul>
-              <div class="project-gallery" data-gallery="Agentic System Research" aria-label="Agentic System Research">
-                <figure class="project-screen project-screen-featured">
-                  <a class="photo-link" href="assets/projects/agentic-systems/error-propagation.png" data-title="Agentic System Research — Error propagation" aria-label="Enlarge the agentic systems error propagation diagram">
-                    <img src="assets/projects/agentic-systems/error-propagation.png" width="1244" height="588" alt="Three events show an error entering a sub-agent's report, contaminating shared memory, and later returning as a working error when another question retrieves it." loading="lazy" decoding="async">
-                  </a>
-                  <figcaption>Error propagation through shared memory <span aria-hidden="true">↗</span></figcaption>
-                </figure>
+            <div class="bubble-content bwr-content">
+              <div class="bwr-stage">
+                <video class="auto-film bubble-video-full" muted loop playsinline preload="metadata" poster="assets/film/poster.jpg?v=2.3" aria-label="Film of fuel pellets assembling into a boiling water reactor, followed by recorded OpenMC neutron paths">
+                  <source data-src="assets/film/reactor-mobile.mp4?v=2.3" media="(max-width: 620px)" type="video/mp4">
+                  <source data-src="assets/film/reactor.mp4?v=2.3" type="video/mp4">
+                </video>
               </div>
-              <section class="model-preview" aria-labelledby="agentic-model-title">
-                <h3 id="agentic-model-title">Model preview</h3>
-                <div class="model-states">
-                  <p><var>e</var> is the fraction of active work that is contaminated.</p>
-                  <p><var>m</var> is the fraction of memory that is contaminated.</p>
-                </div>
-                <div class="model-equations">
-                  <math display="block" aria-label="d e over d t equals alpha times one minus e plus gamma m times one minus e minus beta e">
-                    <mfrac><mrow><mi mathvariant="normal">d</mi><mi>e</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
-                    <mo>=</mo><mi>α</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo>)</mo>
-                    <mo>+</mo><mi>γ</mi><mi>m</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>e</mi><mo>)</mo>
-                    <mo>−</mo><mi>β</mi><mi>e</mi>
-                  </math>
-                  <math display="block" aria-label="d m over d t equals delta e times one minus m minus epsilon m">
-                    <mfrac><mrow><mi mathvariant="normal">d</mi><mi>m</mi></mrow><mrow><mi mathvariant="normal">d</mi><mi>t</mi></mrow></mfrac>
-                    <mo>=</mo><mi>δ</mi><mi>e</mi><mo>(</mo><mn>1</mn><mo>−</mo><mi>m</mi><mo>)</mo>
-                    <mo>−</mo><mi>ε</mi><mi>m</mi>
-                  </math>
-                </div>
-                <dl class="model-rates">
-                  <dt><var>α</var></dt><dd>The rate of new mistakes in the work.</dd>
-                  <dt><var>β</var></dt><dd>The correction rate of new mistakes.</dd>
-                  <dt><var>γ</var></dt><dd>The rate at which contaminated memory causes active working errors.</dd>
-                  <dt><var>δ</var></dt><dd>The rate at which wrong active work contaminates memory.</dd>
-                  <dt><var>ε</var></dt><dd>The rate at which errors in memory are corrected.</dd>
-                </dl>
-              </section>
+              <p class="bwr-note">Boiling water reactor assembly and recorded OpenMC neutron transport paths.</p>
             </div>
           </details>
       </div>
     </section>
+
     <section class="resume-section" id="cv" aria-labelledby="resume-title">
       <div class="resume-heading">
         <h2 id="resume-title">CV</h2>
@@ -242,14 +257,14 @@
       <h2 id="resume-experience">Experience</h2>
       <div>
         <article class="cv-entry">
-          <div class="cv-entry-head"><h3>Subcritical Systems</h3><span class="cv-date">May 2026 – Present</span></div>
+          <div class="cv-entry-head"><h3>Subcritical Systems</h3><span class="cv-date">May 2026 – August 2026</span></div>
           <p class="cv-role">AI Engineering Intern</p>
           <p class="cv-description">Built software connecting design reports, analysis tools, and facility geometry for an accelerator-driven subcritical power plant. Conducted accelerator shielding studies in Geant4. Handed off the engineering workflow to a team of five engineers.</p>
         </article>
         <article class="cv-entry">
           <div class="cv-entry-head"><h3>Analysis of Reactor Transients and Stability</h3><span class="cv-date">September 2024 – Present</span></div>
           <p class="cv-role">Research Assistant · Prof. Kozlowski’s group</p>
-          <p class="cv-description">Burnup modeling, subcritical reactor economics, and the High Temperature Incandescent Reactor. Comparing data-center and flexible-load operation. Also training GPT-2 small models to study the effect of neural-network architecture on performance.</p>
+          <p class="cv-description">Leading spatial and physical LLM research—embedding continuous object tokens, signed-distance shape embeddings, and adaptive-step physics streams alongside pretrained transformer layers. Also contributed burnup modeling, subcritical reactor techno-economic analysis, and High Temperature Incandescent Reactor studies.</p>
         </article>
         <article class="cv-entry">
           <div class="cv-entry-head"><h3>Center for Plasma-Material Interactions</h3><span class="cv-date">October 2023 – September 2024</span></div>
@@ -259,8 +274,12 @@
       </div>
     </section>
     <section class="cv-section" aria-labelledby="resume-publications">
-      <h2 id="resume-publications">Publications &amp;<br>presentations</h2>
+      <h2 id="resume-publications">Publications &amp;<br>preprints</h2>
       <div>
+        <article class="cv-entry">
+          <div class="cv-entry-head"><h3><a href="assets/papers/The_Missing_Root_2026.pdf" target="_blank" rel="noopener noreferrer">The Missing Root: Geometric Imagination Without Images in Large Language Models</a></h3><span class="cv-date">November 2026</span></div>
+          <p class="cv-description">Magnan, L., Kozlowski, T.<br>Preprint, UIUC. Continuous object tokens and a persistent spatial workspace coupled to Qwen3-1.7B (+4.4% parameters) for zero-tool spatial manipulation and unseen-noun shape generalization.</p>
+        </article>
         <article class="cv-entry">
           <div class="cv-entry-head"><h3>Nuclear Data Needs and Neutronics Analysis of XDS</h3><span class="cv-date">April 2026</span></div>
           <p class="cv-description">Wen, R., Fang, M., Magnan, L., Kozlowski, T., Di Fulvio, A.<br>Poster at the ARPA-E Energy Innovation Summit. Accelerator modeling in FLUKA; neutronics and burnup calculations in Serpent.</p>
@@ -278,8 +297,8 @@
     <section class="cv-section" aria-labelledby="resume-other">
       <h2 id="resume-other">Other</h2>
       <dl class="cv-compact">
+        <dt>ML &amp; software</dt><dd>PyTorch, CUDA, Transformers, signed-distance shape models, multi-agent systems, MCP, Blender</dd>
         <dt>Nuclear codes</dt><dd>Serpent, OpenMC, FLUKA, Geant4, EPA CAP-88</dd>
-        <dt>Software</dt><dd>Multi-agent systems, MCP, graph retrieval, Blender, Jev</dd>
         <dt>Languages</dt><dd>English, French, Spanish</dd>
         <dt>Interests</dt><dd>Golf, squash, tennis, local AI, cooking</dd>
       </dl>
@@ -349,11 +368,11 @@
       <p class="viewer-status" role="status" aria-live="polite"></p>
     </div>
   </dialog>
-  <script src="portfolio.js?v=3.2.3" defer></script>
+  <script src="portfolio.js?v=4.0" defer></script>
   <script src="bubble-physics.js?v=3.2" defer></script>
   <script src="bubble-engine.js?v=3.2.1" defer></script>
   <script src="bubble-motion.js?v=3.2.1" defer></script>
-  <script src="work-bubbles.js?v=3.2" defer></script>
+  <script src="work-bubbles.js?v=4.0" defer></script>
   <script src="gallery.js?v=3.1" defer></script>
 </body>
 </html>
